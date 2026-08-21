@@ -1,0 +1,6 @@
+fn main() -> i64 {
+    let x = 100;
+    let y = 0;
+    let bad = x / y;
+    return bad;
+}

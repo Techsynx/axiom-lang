@@ -1,0 +1,11 @@
+pure fn faulty_clamped_add(a: u64, b: u64) -> u64
+    requires a <= 100
+    requires b <= 100
+    ensures result < 50
+{
+    a + b
+}
+
+fn main() -> u64 {
+    return faulty_clamped_add(60, 40);
+}

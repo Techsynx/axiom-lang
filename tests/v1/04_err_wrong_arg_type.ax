@@ -1,0 +1,8 @@
+fn calculate(factor: f64, count: i64) -> f64 {
+    return factor * 2.0;
+}
+
+fn main() -> f64 {
+    let res: f64 = calculate("not_a_float", 5);
+    return res;
+}

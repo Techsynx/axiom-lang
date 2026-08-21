@@ -1,0 +1,19 @@
+linear struct Wallet {
+    balance: u64
+}
+
+fn spend(w: Wallet) -> u64 {
+    return w.balance;
+}
+
+fn main() -> u64 {
+    let my_wallet = Wallet { balance: 500 };
+    
+    // First use: moves and consumes my_wallet
+    let spent1 = spend(my_wallet);
+    
+    // Second use: attempt to use consumed linear resource
+    let spent2 = spend(my_wallet);
+    
+    return spent1 + spent2;
+}

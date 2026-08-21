@@ -1,0 +1,4 @@
+fn main() -> bool {
+    let bad_not = !42;
+    return bad_not;
+}

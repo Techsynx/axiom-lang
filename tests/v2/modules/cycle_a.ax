@@ -1,0 +1,5 @@
+import "cycle_b.ax";
+
+fn func_a(x: i64) -> i64 {
+    return x + 1;
+}

@@ -1,0 +1,4 @@
+fn main() -> i64 {
+    let y = ghost_variable + 1;
+    return y;
+}

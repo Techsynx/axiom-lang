@@ -1,0 +1,44 @@
+// Feature 5: Arrays / Lists (Indexing, Iteration, Mutation, Passing to Functions) - Happy Path
+
+fn sum_array(arr: [i64; 5]) -> i64 {
+    let mut total: i64 = 0;
+    for i in 0..5 {
+        total = total + arr[i];
+    }
+    return total;
+}
+
+fn main() -> i64 {
+    // 1. Array declaration & indexing
+    let nums: [i64; 5] = [10, 20, 30, 40, 50];
+    let first: i64 = nums[0]; // 10
+    let third: i64 = nums[2]; // 30
+    let last: i64 = nums[4];  // 50
+
+    // 2. Mutable array & element assignment
+    let mut buf: [i64; 4] = [1, 2, 3, 4];
+    buf[1] = 200; // [1, 200, 3, 4]
+    let modified_elem: i64 = buf[1]; // 200
+
+    // 3. Array passed to function
+    let array_sum: i64 = sum_array(nums); // 10 + 20 + 30 + 40 + 50 = 150
+
+    // 4. Large array sanity check
+    let mut count_sum: i64 = 0;
+    for i in 0..100 {
+        count_sum = count_sum + 1;
+    } // 100
+
+    print("=== Feature 5: Arrays & Indexing ===");
+    print("First (Expected 10):", first);
+    print("Third (Expected 30):", third);
+    print("Last (Expected 50):", last);
+    print("Modified Elem (Expected 200):", modified_elem);
+    print("Array Sum (Expected 150):", array_sum);
+    print("Count Sum (Expected 100):", count_sum);
+
+    let total: i64 = first + third + last + modified_elem + array_sum + count_sum;
+    // 10 + 30 + 50 + 200 + 150 + 100 = 540
+    print("Total (Expected 540):", total);
+    return total;
+}

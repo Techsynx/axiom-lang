@@ -1,0 +1,36 @@
+// =========================================================================
+// Axiom Example 4: SMT Formal Verification & Hoare Logic Contracts
+// =========================================================================
+// Demonstrates compile-time theorem proving via Z3 SMT solver.
+
+pure fn safe_divide(numerator: u64, denominator: u64) -> u64
+    requires denominator > 0
+    ensures result <= numerator
+{
+    numerator / denominator
+}
+
+pure fn clamped_add(a: u64, b: u64) -> u64
+    requires a <= 100
+    requires b <= 100
+    ensures result <= 200
+{
+    a + b
+}
+
+fn main() -> u64 {
+    print("Executing SMT-Verified Invariants...");
+
+    let div_res = safe_divide(100, 5);
+    print("safe_divide(100, 5) verified & computed:", div_res);
+
+    let add_res = clamped_add(45, 55);
+    print("clamped_add(45, 55) verified & computed:", add_res);
+
+    prove {
+        5 + 5 == 10;
+        100 > 0;
+    }
+
+    return add_res;
+}

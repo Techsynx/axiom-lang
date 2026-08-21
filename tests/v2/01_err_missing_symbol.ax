@@ -1,0 +1,6 @@
+// Adversarial test: importing a symbol that does not exist in target module
+import "modules/math_utils.ax"::{non_existent_func};
+
+fn main() -> i64 {
+    return 0;
+}

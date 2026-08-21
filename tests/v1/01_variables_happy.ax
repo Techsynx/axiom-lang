@@ -1,0 +1,38 @@
+// Feature 1: Variables, Integers, Floats, Booleans, Strings (Happy Path)
+
+fn main() -> i64 {
+    // 1. Integer types & boundaries
+    let zero_val: i64 = 0;
+    let neg_val: i64 = -42;
+    let pos_val: i64 = 1000000;
+    let max_int_test: i64 = 9223372036854775807;
+
+    // 2. Floating-point numbers
+    let pi_val: f64 = 3.14159;
+    let neg_float: f64 = -99.875;
+
+    // 3. Booleans
+    let is_active: bool = true;
+    let is_disabled: bool = false;
+
+    // 4. Strings
+    let msg: str = "Axiom v1 Variable System Operational";
+
+    // 5. Mutable variables & reassignment
+    let mut counter: i64 = 1;
+    counter = 10;
+    counter = counter + 5;
+
+    let mut status_flag: bool = false;
+    status_flag = true;
+
+    // 6. Output print tests
+    print("=== Feature 1: Primitive Types & Variables ===");
+    print("Integers:", zero_val, neg_val, pos_val, max_int_test);
+    print("Floats:", pi_val, neg_float);
+    print("Booleans:", is_active, is_disabled, status_flag);
+    print("String:", msg);
+    print("Final Counter (Expected 15):", counter);
+
+    return counter;
+}

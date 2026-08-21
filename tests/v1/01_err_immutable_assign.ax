@@ -1,0 +1,5 @@
+fn main() -> i64 {
+    let immutable_x: i64 = 100;
+    immutable_x = 200;
+    return immutable_x;
+}

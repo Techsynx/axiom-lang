@@ -1,0 +1,8 @@
+fn add_pair(a: i64, b: i64) -> i64 {
+    return a + b;
+}
+
+fn main() -> i64 {
+    let bad_call: i64 = add_pair(10); // Missing second argument
+    return bad_call;
+}

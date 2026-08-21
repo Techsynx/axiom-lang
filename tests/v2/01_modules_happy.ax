@@ -1,0 +1,15 @@
+// v2 Feature 1: Multi-File Modules & Diamond Imports - Happy Path
+
+import "modules/math_utils.ax"::{add};
+import "modules/geometry.ax"::{Rectangle, area};
+
+fn main() -> i64 {
+    let r = Rectangle { width: 10, height: 20 };
+    let rect_area: i64 = area(r); // 200
+    let total: i64 = add(rect_area, 50); // 250
+
+    print("=== v2 Feature 1: Multi-File Modules ===");
+    print("Rectangle Area (Expected 200):", rect_area);
+    print("Total (Expected 250):", total);
+    return total;
+}

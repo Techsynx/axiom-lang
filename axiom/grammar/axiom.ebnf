@@ -1,0 +1,93 @@
+(* ========================================================================= *)
+(*                  Axiom EBNF Grammar Specification                         *)
+(* ========================================================================= *)
+
+Program             ::= Item*
+
+Item                ::= ModuleDecl
+                      | ImportDecl
+                      | FunctionDecl
+                      | StructDecl
+                      | CircuitDecl
+                      | EffectDecl
+                      | TypeAliasDecl
+
+ModuleDecl          ::= "module" Path ";"
+ImportDecl          ::= "import" Path ( "::" ( "{" IdentList "}" | "*" | Ident ) )? ";"
+
+FunctionDecl        ::= ("pub")? ("pure")? "fn" Ident GenericParams? "(" ParamList? ")" 
+                        ("->" Type)? ContractClause* Block
+
+ContractClause      ::= "requires" Expression
+                      | "ensures" Expression
+                      | "invariant" Expression
+
+StructDecl          ::= ("pub")? ("linear")? "struct" Ident GenericParams? "{" StructFieldList? "}"
+
+CircuitDecl         ::= "circuit" Ident "{" CircuitMemberList* "}"
+CircuitMember       ::= "input" ("public" | "private") Ident ":" Type ";"
+                      | "constraint" Block
+
+EffectDecl          ::= "effect" Ident "{" EffectOperation* "}"
+EffectOperation     ::= "fn" Ident "(" ParamList? ")" ("->" Type)? ";"
+
+TypeAliasDecl       ::= "type" Ident "=" Type ("where" Expression)? ";"
+
+ParamList           ::= Param ("," Param)* (",")?
+Param               ::= ("mut")? Ident ":" Type
+
+StructFieldList     ::= StructField ("," StructField)* (",")?
+StructField         ::= ("pub")? Ident ":" Type
+
+GenericParams       ::= "<" GenericParam ("," GenericParam)* ">"
+GenericParam        ::= Ident | "const" Ident ":" Type
+
+Type                ::= PrimitiveType
+                      | "Tensor" "<" Type "," "[" DimensionList "]" ">"
+                      | "Field" "<" Ident ">"
+                      | "[" Type ";" Expression "]"
+                      | "(" (Type ("," Type)*)? ")"
+                      | Path GenericArgs?
+
+PrimitiveType       ::= "u8" | "u16" | "u32" | "u64" | "u128"
+                      | "i8" | "i16" | "i32" | "i64" | "i128"
+                      | "f32" | "f64" | "bool" | "str" | "char"
+
+DimensionList       ::= Expression ("," Expression)*
+
+Statement           ::= LetStmt
+                      | ReturnStmt
+                      | ExprStmt
+                      | IfStmt
+                      | WhileStmt
+                      | ForStmt
+                      | AssertStmt
+                      | ProveStmt
+                      | WithStmt
+
+LetStmt             ::= "let" ("mut")? Ident (":" Type)? ("=" Expression)? ";"
+ReturnStmt          ::= "return" Expression? ";"
+ExprStmt            ::= Expression ";"
+AssertStmt          ::= "assert" "(" Expression ("," Expression)? ")" ";"
+ProveStmt           ::= "prove" "{" Expression* "}"
+WithStmt            ::= "with" "handle" Ident "{" HandlerMethod* "}" "in" Block
+
+Block               ::= "{" Statement* "}"
+
+Expression          ::= BinaryExpr
+BinaryExpr          ::= UnaryExpr (BinaryOp UnaryExpr)*
+UnaryExpr           ::= ("!" | "-" | "&" | "&mut" | "*")? PostfixExpr
+PostfixExpr         ::= PrimaryExpr ( "(" ArgList? ")" | "." Ident | "[" Expression "]" )*
+PrimaryExpr         ::= Literal
+                      | Ident
+                      | "grad" "(" Expression ")"
+                      | "(" Expression ")"
+                      | "[" (Expression ("," Expression)*)? "]"
+                      | Block
+
+Literal             ::= IntegerLiteral | FloatLiteral | StringLiteral | BoolLiteral | "nil"
+
+BinaryOp            ::= "+" | "-" | "*" | "/" | "%" | "@"
+                      | "==" | "!=" | "<" | "<=" | ">" | ">="
+                      | "&&" | "||" | "&" | "|" | "^" | "<<" | ">>"
+                      | "=" | "+=" | "-=" | "*=" | "/="

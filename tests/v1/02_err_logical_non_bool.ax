@@ -1,0 +1,4 @@
+fn main() -> bool {
+    let bad_val = 5 && true;
+    return bad_val;
+}

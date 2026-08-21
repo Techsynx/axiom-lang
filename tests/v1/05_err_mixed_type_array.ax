@@ -1,0 +1,5 @@
+fn main() -> i64 {
+    // Mixed integer and string types in array literal
+    let bad_arr = [1, 2, "three", 4];
+    return 0;
+}

@@ -1,0 +1,8 @@
+// Infinite loop to prove deterministic gas limit halting
+fn main() -> i64 {
+    let mut counter: i64 = 0;
+    while true {
+        counter = counter + 1;
+    }
+    return counter;
+}

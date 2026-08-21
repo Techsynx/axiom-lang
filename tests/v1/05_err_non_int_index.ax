@@ -1,0 +1,5 @@
+fn main() -> i64 {
+    let arr: [i64; 3] = [10, 20, 30];
+    let bad_idx: i64 = arr[true]; // Non-integer index
+    return bad_idx;
+}

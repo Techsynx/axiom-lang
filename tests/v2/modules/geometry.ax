@@ -1,0 +1,10 @@
+import "math_utils.ax"::{multiply};
+
+struct Rectangle {
+    width: i64,
+    height: i64
+}
+
+fn area(r: Rectangle) -> i64 {
+    return multiply(r.width, r.height);
+}

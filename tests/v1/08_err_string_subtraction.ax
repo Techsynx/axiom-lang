@@ -1,0 +1,4 @@
+fn main() -> str {
+    let bad = "hello" - "world";
+    return bad;
+}

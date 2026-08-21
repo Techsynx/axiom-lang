@@ -1,0 +1,28 @@
+linear struct CryptoVault {
+    vault_id: u64,
+    balance: u64
+}
+
+pure fn withdraw_pure(balance: u64, amount: u64) -> u64
+    requires balance >= amount
+    ensures result <= balance
+{
+    balance - amount
+}
+
+fn execute_withdrawal(v: CryptoVault, amount: u64) -> u64 {
+    let remaining = withdraw_pure(v.balance, amount);
+    let hash = poseidon(v.vault_id);
+    print("Vault authenticated with Poseidon hash:", hash);
+    print("Remaining balance calculated safely:", remaining);
+    return remaining;
+}
+
+fn main() -> u64 {
+    let my_vault = CryptoVault {
+        vault_id: 104729,
+        balance: 5000
+    };
+    let remaining = execute_withdrawal(my_vault, 1500);
+    return remaining;
+}

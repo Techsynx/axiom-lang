@@ -1,0 +1,16 @@
+// Feature 1: Double / Duplicate Import Deduplication & Idempotency - Happy Path
+
+import "modules/math_utils.ax"::{add};
+import "modules/math_utils.ax"::{add, multiply};
+import "modules/math_utils.ax"::*;
+
+fn main() -> i64 {
+    let s = add(100, 50); // 150
+    let m = multiply(s, 2); // 300
+
+    print("=== v2 Feature 1: Double Import Deduplication ===");
+    print("Add (Expected 150):", s);
+    print("Multiply (Expected 300):", m);
+
+    return m;
+}

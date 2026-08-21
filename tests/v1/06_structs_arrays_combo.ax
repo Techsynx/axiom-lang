@@ -1,0 +1,54 @@
+// Feature 6: Struct containing an Array, and Array of Structs
+
+struct Point {
+    x: i64,
+    y: i64
+}
+
+struct Polygon {
+    num_vertices: i64,
+    vertices: [Point; 3]
+}
+
+fn sum_polygon_x(poly: Polygon) -> i64 {
+    let mut total_x: i64 = 0;
+    for i in 0..3 {
+        total_x = total_x + poly.vertices[i].x;
+    }
+    return total_x;
+}
+
+fn main() -> i64 {
+    // 1. Array of structs
+    let pts: [Point; 3] = [
+        Point { x: 0, y: 0 },
+        Point { x: 10, y: 20 },
+        Point { x: 30, y: 40 }
+    ];
+    let pt1_x: i64 = pts[1].x; // 10
+    let pt2_y: i64 = pts[2].y; // 40
+
+    // 2. Struct containing an array field
+    let poly: Polygon = Polygon {
+        num_vertices: 3,
+        vertices: pts
+    };
+
+    let poly_pt0_y: i64 = poly.vertices[0].y; // 0
+    let poly_pt2_x: i64 = poly.vertices[2].x; // 30
+
+    // 3. Passing struct with array to function
+    let total_poly_x: i64 = sum_polygon_x(poly); // 0 + 10 + 30 = 40
+
+    print("=== Feature 6: Structs with Arrays & Array of Structs ===");
+    print("Point 1 X from Array (Expected 10):", pt1_x);
+    print("Point 2 Y from Array (Expected 40):", pt2_y);
+    print("Polygon Vertex 0 Y (Expected 0):", poly_pt0_y);
+    print("Polygon Vertex 2 X (Expected 30):", poly_pt2_x);
+    print("Total Polygon X (Expected 40):", total_poly_x);
+
+    let total: i64 = pt1_x + pt2_y + poly_pt0_y + poly_pt2_x + total_poly_x;
+    // 10 + 40 + 0 + 30 + 40 = 120
+    print("Grand Total (Expected 120):", total);
+    return total;
+}

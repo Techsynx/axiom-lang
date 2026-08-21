@@ -1,0 +1,6 @@
+// Adversarial test: circular dependency detection
+import "modules/cycle_a.ax";
+
+fn main() -> i64 {
+    return 0;
+}

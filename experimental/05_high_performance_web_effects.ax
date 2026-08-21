@@ -1,0 +1,32 @@
+// =========================================================================
+// Axiom Example 5: Capability-Based Security & Algebraic Effects
+// =========================================================================
+// Demonstrates algebraic effects for I/O without the async/await function coloring problem.
+
+effect Database {
+    fn query_user(user_id: u64) -> str;
+}
+
+fn handle_request(user_id: u64) -> str {
+    // Database effect call
+    let user_name = Database::query_user(user_id);
+    return user_name;
+}
+
+fn main() -> str {
+    print("Executing Capability-Gated Effect Handler...");
+
+    let mut response = "none";
+
+    with handle Database {
+        fn query_user(user_id: u64) -> str {
+            print("DB Handler invoked for user ID:", user_id);
+            return "Alice (Admin)";
+        }
+    } in {
+        response = handle_request(1001);
+    }
+
+    print("Received query response:", response);
+    return response;
+}

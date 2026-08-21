@@ -1,0 +1,35 @@
+struct Point {
+    x: i64,
+    y: i64
+}
+
+struct BoundingBox {
+    top_left: Point,
+    bottom_right: Point,
+    tag: u64
+}
+
+fn create_box(x1: i64, y1: i64, x2: i64, y2: i64, tag: u64) -> BoundingBox {
+    let p1 = Point { x: x1, y: y1 };
+    let p2 = Point { x: x2, y: y2 };
+    let b = BoundingBox {
+        top_left: p1,
+        bottom_right: p2,
+        tag: tag
+    };
+    return b;
+}
+
+fn compute_area(box_val: BoundingBox) -> i64 {
+    let width = box_val.bottom_right.x - box_val.top_left.x;
+    let height = box_val.bottom_right.y - box_val.top_left.y;
+    let area = width * height;
+    print("BoundingBox tag:", box_val.tag, "Width:", width, "Height:", height, "Area:", area);
+    return area;
+}
+
+fn main() -> i64 {
+    let my_box = create_box(10, 20, 110, 70, 777);
+    let area = compute_area(my_box);
+    return area;
+}

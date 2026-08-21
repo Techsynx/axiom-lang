@@ -1,0 +1,28 @@
+// Feature 8: String Formatting & Basic I/O - Happy Path
+
+fn main() -> i64 {
+    // 1. String concatenation
+    let part1: str = "Hello, ";
+    let part2: str = "World of ";
+    let part3: str = "Axiom!";
+    let full_greeting: str = part1 + part2 + part3;
+
+    // 2. Special characters and escape sequences
+    let quote_str: str = "Axiom says: \"Verified Safe\"";
+    let multiline_esc: str = "Line1\nLine2\t(Tabbed)";
+    let backslash_esc: str = "C:\\Axiom\\bin";
+
+    // 3. Multi-type interpolation & printing
+    let count: i64 = 42;
+    let ratio: f64 = 3.14159;
+    let is_valid: bool = true;
+
+    print("=== Feature 8: Strings & I/O ===");
+    print("Concatenated String:", full_greeting);
+    print("Escaped Quotes:", quote_str);
+    print("Multiline Escape:", multiline_esc);
+    print("Backslash Escape:", backslash_esc);
+    print("Multi-Type Values:", full_greeting, count, ratio, is_valid);
+
+    return count;
+}

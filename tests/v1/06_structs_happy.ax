@@ -1,0 +1,46 @@
+// Feature 6: Structs (Multi-Field, Nested Structs, Pass/Return by Value) - Happy Path
+
+struct Point {
+    x: i64,
+    y: i64
+}
+
+struct Circle {
+    center: Point,
+    radius: i64
+}
+
+fn translate_point(p: Point, dx: i64, dy: i64) -> Point {
+    return Point {
+        x: p.x + dx,
+        y: p.y + dy
+    };
+}
+
+fn make_circle(cx: i64, cy: i64, r: i64) -> Circle {
+    let pt = Point { x: cx, y: cy };
+    return Circle {
+        center: pt,
+        radius: r
+    };
+}
+
+fn main() -> i64 {
+    // 1. Basic struct instantiation
+    let p1: Point = Point { x: 10, y: 20 };
+    let p2: Point = translate_point(p1, 5, -5); // x: 15, y: 15
+
+    // 2. Nested struct instantiation & return-by-value
+    let c: Circle = make_circle(p2.x, p2.y, 50);
+
+    print("=== Feature 6: Structs & Value Semantics ===");
+    print("Point 1 (Expected 10, 20):", p1.x, p1.y);
+    print("Translated Point 2 (Expected 15, 15):", p2.x, p2.y);
+    print("Circle Center (Expected 15, 15):", c.center.x, c.center.y);
+    print("Circle Radius (Expected 50):", c.radius);
+
+    let total: i64 = p1.x + p1.y + p2.x + p2.y + c.center.x + c.center.y + c.radius;
+    // 10 + 20 + 15 + 15 + 15 + 15 + 50 = 140
+    print("Total (Expected 140):", total);
+    return total;
+}

@@ -1,0 +1,31 @@
+// Feature 7: Error Handling Semantics (Safe Operations, Valid Asserts, Deliberate Wrapping) - Happy Path
+
+fn safe_divide(numerator: i64, denominator: i64) -> i64 {
+    if denominator == 0 {
+        return 0;
+    }
+    return numerator / denominator;
+}
+
+fn main() -> i64 {
+    // 1. Valid Assertion
+    assert(10 > 5, "Ten is greater than five");
+    assert(safe_divide(100, 4) == 25, "100 / 4 is 25");
+
+    // 2. Safe division
+    let safe_res1 = safe_divide(50, 5); // 10
+    let safe_res2 = safe_divide(50, 0); // 0 (gracefully handled)
+
+    // 3. Deliberate 64-bit integer overflow wrapping
+    let max_val: i64 = 9223372036854775807;
+    let wrapped: i64 = max_val + 1; // -9223372036854775808
+
+    print("=== Feature 7: Error Handling & Invariants ===");
+    print("Safe Div 50/5 (Expected 10):", safe_res1);
+    print("Safe Div 50/0 (Expected 0):", safe_res2);
+    print("Wrapped Max Int + 1 (Expected -9223372036854775808):", wrapped);
+
+    let total: i64 = safe_res1 + safe_res2; // 10
+    print("Total (Expected 10):", total);
+    return total;
+}

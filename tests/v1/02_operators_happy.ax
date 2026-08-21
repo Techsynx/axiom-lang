@@ -1,0 +1,34 @@
+// Feature 2: Arithmetic, Comparison & Logical Operators with Precedence (Happy Path)
+
+fn main() -> i64 {
+    // 1. Arithmetic operator precedence
+    let a: i64 = 2 + 3 * 4;           // Expected: 14 (multiplication before addition)
+    let b: i64 = (2 + 3) * 4;         // Expected: 20 (parentheses override)
+    let c: i64 = 100 - 20 / 4 + 3 * 2;// Expected: 101 (100 - 5 + 6)
+    let d: i64 = 17 % 5;              // Expected: 2
+    let neg_calc: i64 = -(-5);        // Expected: 5
+
+    // 2. Comparisons & Mixed Relational Precedence
+    let comp1: bool = 2 + 3 < 3 * 2;         // 5 < 6 => true
+    let comp2: bool = 10 >= 10 && 5 < 10;    // true && true => true
+    let comp3: bool = 5 == 5 && !(3 > 4);    // true && !false => true
+
+    // 3. Logical Operator Precedence (&& over ||)
+    let log1: bool = true || false && false; // true || (false && false) => true
+    let log2: bool = (true || false) && false; // (true) && false => false
+    let log3: bool = !false && true;          // true && true => true
+
+    // 4. Output results
+    print("=== Feature 2: Operators & Precedence ===");
+    print("Arithmetic 2 + 3 * 4 (Expected 14):", a);
+    print("Arithmetic (2 + 3) * 4 (Expected 20):", b);
+    print("Arithmetic 100 - 20 / 4 + 3 * 2 (Expected 101):", c);
+    print("Modulo 17 % 5 (Expected 2):", d);
+    print("Unary -(-5) (Expected 5):", neg_calc);
+    print("Comparisons:", comp1, comp2, comp3);
+    print("Logical && vs || precedence:", log1, log2, log3);
+
+    let total_sum: i64 = a + b + c + d + neg_calc; // 14 + 20 + 101 + 2 + 5 = 142
+    print("Total Sum (Expected 142):", total_sum);
+    return total_sum;
+}

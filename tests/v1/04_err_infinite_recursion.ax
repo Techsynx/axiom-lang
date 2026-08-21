@@ -1,0 +1,8 @@
+// Infinite recursion with no base case
+fn runaway(n: i64) -> i64 {
+    return runaway(n + 1);
+}
+
+fn main() -> i64 {
+    return runaway(1);
+}

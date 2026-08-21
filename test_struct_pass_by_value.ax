@@ -1,0 +1,22 @@
+linear struct TradeOrder {
+    order_id: u64,
+    price: u64,
+    quantity: u64
+}
+
+fn process_order(order: TradeOrder) -> u64 {
+    let total_val = order.price * order.quantity;
+    print("Processed order ID:", order.order_id, "Total value:", total_val);
+    return total_val;
+}
+
+fn main() -> u64 {
+    let order = TradeOrder {
+        order_id: 9901,
+        price: 250,
+        quantity: 40
+    };
+    let value = process_order(order);
+    print("Final order value recorded:", value);
+    return value;
+}

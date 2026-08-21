@@ -1,0 +1,31 @@
+// =========================================================================
+// Axiom Example 3: Linear Resource Ownership & Smart Contract Double-Spend Prevention
+// =========================================================================
+// Demonstrates linear assets that cannot be implicitly duplicated or dropped.
+
+linear struct Token {
+    amount: u64,
+    token_id: u64
+}
+
+fn burn_token(t: Token) -> u64 {
+    // Consumes the linear token
+    let val = t.amount;
+    print("Burned token:", t.token_id, "with value:", val);
+    return val;
+}
+
+fn main() -> u64 {
+    print("Executing Linear Asset Contract...");
+
+    let my_token = Token {
+        amount: 1000,
+        token_id: 8888
+    };
+
+    // Passing my_token to burn_token moves and consumes the linear asset
+    let burned_amount = burn_token(my_token);
+
+    print("Successfully processed linear resource without double-spend. Amount:", burned_amount);
+    return burned_amount;
+}

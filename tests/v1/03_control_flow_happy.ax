@@ -1,0 +1,66 @@
+// Feature 3: Control Flow (if/else, while, for, break, continue, boundary ranges) - Happy Path
+
+fn main() -> i64 {
+    // 1. If / Else If / Else branching
+    let score: i64 = 85;
+    let mut grade: i64 = 0;
+    if score >= 90 {
+        grade = 1;
+    } else if score >= 80 {
+        grade = 2; // Expected
+    } else {
+        grade = 3;
+    }
+
+    // 2. While loop accumulator
+    let mut while_sum: i64 = 0;
+    let mut w_i: i64 = 1;
+    while w_i <= 5 {
+        while_sum = while_sum + w_i;
+        w_i = w_i + 1;
+    } // 1 + 2 + 3 + 4 + 5 = 15
+
+    // 3. For loop range accumulator
+    let mut for_sum: i64 = 0;
+    for i in 0..5 {
+        for_sum = for_sum + i;
+    } // 0 + 1 + 2 + 3 + 4 = 10
+
+    // 4. Boundary loop ranges (0 iterations and 1 iteration)
+    let mut zero_iter_check: i64 = 0;
+    for i in 5..5 {
+        zero_iter_check = zero_iter_check + 999; // Must never run
+    }
+
+    let mut single_iter_check: i64 = 0;
+    for i in 10..11 {
+        single_iter_check = single_iter_check + 1; // Must run exactly once
+    }
+
+    // 5. Nested Loops with Break and Continue
+    let mut nested_sum: i64 = 0;
+    for outer in 0..3 {
+        for inner in 0..10 {
+            if inner == 1 {
+                continue; // Skip inner == 1
+            }
+            if inner == 4 {
+                break; // Stop inner loop when inner reaches 4 (processes inner=0, 2, 3)
+            }
+            nested_sum = nested_sum + 1;
+        }
+    } // Outer runs 3 times; each time inner adds 3 (inner=0, 2, 3) => 3 * 3 = 9
+
+    print("=== Feature 3: Control Flow Happy Path ===");
+    print("Grade (Expected 2):", grade);
+    print("While Sum (Expected 15):", while_sum);
+    print("For Sum (Expected 10):", for_sum);
+    print("Zero Iter Check (Expected 0):", zero_iter_check);
+    print("Single Iter Check (Expected 1):", single_iter_check);
+    print("Nested Loop Break/Continue (Expected 9):", nested_sum);
+
+    let total: i64 = grade + while_sum + for_sum + zero_iter_check + single_iter_check + nested_sum;
+    // 2 + 15 + 10 + 0 + 1 + 9 = 37
+    print("Total (Expected 37):", total);
+    return total;
+}

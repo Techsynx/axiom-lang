@@ -1,0 +1,4 @@
+fn main() -> bool {
+    let bad_comp = "hello" > 10;
+    return bad_comp;
+}

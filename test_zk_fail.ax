@@ -1,0 +1,9 @@
+circuit PreImageProofFail {
+    input public commitment: u64;
+    input private secret: u64;
+
+    constraint {
+        let hash = secret * secret + 999;
+        assert(hash == commitment);
+    }
+}

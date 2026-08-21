@@ -1,0 +1,30 @@
+// =========================================================================
+// Axiom Example 2: Differentiable Tensors & Deep Learning
+// =========================================================================
+// Demonstrates native tensor calculus, matrix multiplication, and automatic differentiation.
+
+pure fn quadratic_loss(x: f64) -> f64 {
+    (x - 3.0) * (x - 3.0)
+}
+
+fn linear_layer(x: Tensor<f32, [2, 2]>, w: Tensor<f32, [2, 2]>) -> Tensor<f32, [2, 2]> {
+    x @ w
+}
+
+fn main() -> f64 {
+    print("Executing Native Differentiable Deep Learning Engine...");
+
+    // 1. Evaluate analytical gradient via grad() primitive
+    let grad_loss = grad(quadratic_loss);
+    let slope_at_5 = grad_loss(5.0);
+    print("Exact symbolic gradient of (x - 3.0)^2 at x=5.0 is:", slope_at_5);
+
+    // 2. Perform 2D Tensor Matrix Multiplication
+    let X = [[1.0, 2.0], [3.0, 4.0]];
+    let W = [[0.5, 1.5], [2.0, 0.0]];
+
+    let out = linear_layer(X, W);
+    print("Tensor output of LinearLayer forward pass (X @ W):", out);
+
+    return slope_at_5;
+}

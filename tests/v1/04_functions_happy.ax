@@ -1,0 +1,56 @@
+// Feature 4: Functions (parameters, return values, direct & mutual recursion) - Happy Path
+
+fn add_nums(a: i64, b: i64) -> i64 {
+    return a + b;
+}
+
+fn factorial(n: i64) -> i64 {
+    if n <= 1 {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+fn fibonacci(n: i64) -> i64 {
+    if n <= 0 {
+        return 0;
+    }
+    if n == 1 {
+        return 1;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// Mutual Recursion: is_even <-> is_odd
+fn is_even(n: i64) -> bool {
+    if n == 0 {
+        return true;
+    }
+    return is_odd(n - 1);
+}
+
+fn is_odd(n: i64) -> bool {
+    if n == 0 {
+        return false;
+    }
+    return is_even(n - 1);
+}
+
+fn main() -> i64 {
+    let sum_val: i64 = add_nums(40, 2);       // Expected: 42
+    let fact_val: i64 = factorial(5);        // Expected: 120
+    let fib_val: i64 = fibonacci(10);        // Expected: 55
+    let even_val: bool = is_even(8);         // Expected: true
+    let odd_val: bool = is_odd(7);           // Expected: true
+
+    print("=== Feature 4: Functions & Recursion ===");
+    print("Add (Expected 42):", sum_val);
+    print("Factorial(5) (Expected 120):", fact_val);
+    print("Fibonacci(10) (Expected 55):", fib_val);
+    print("Mutual Recursion is_even(8):", even_val);
+    print("Mutual Recursion is_odd(7):", odd_val);
+
+    let total: i64 = sum_val + fact_val + fib_val; // 42 + 120 + 55 = 217
+    print("Total (Expected 217):", total);
+    return total;
+}

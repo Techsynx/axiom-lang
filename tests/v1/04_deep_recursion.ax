@@ -1,0 +1,15 @@
+// Feature 4: Legitimate Deep Recursion (> 150 frames)
+
+fn sum_to_n(n: i64) -> i64 {
+    if n <= 0 {
+        return 0;
+    }
+    return n + sum_to_n(n - 1);
+}
+
+fn main() -> i64 {
+    // Requires recursion depth of 300
+    let res: i64 = sum_to_n(300);
+    print("Recursive sum 1..300 (Expected 45150):", res);
+    return res;
+}

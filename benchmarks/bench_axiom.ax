@@ -1,0 +1,24 @@
+// =========================================================================
+// Axiom High-Performance Computational Benchmark
+// Workload: 10,000,000 iterations of Mathematical Transformations & Invariants
+// =========================================================================
+
+pure fn compute_heavy(iterations: i64) -> i64
+    requires iterations > 0
+    ensures result >= 0
+{
+    let mut acc = 0;
+    for i in 0..iterations {
+        let x = (i * 3 + 7) % 1000;
+        let y = (x * x + 13) % 997;
+        acc = (acc + y) % 1000000007;
+    }
+    return acc;
+}
+
+fn main() -> i64 {
+    let n = 10000000;
+    let result = compute_heavy(n);
+    print("Computed result:", result);
+    return result;
+}
